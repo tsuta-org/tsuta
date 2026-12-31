@@ -4,21 +4,34 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit"
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "typecheck": "vp check"
   },
   "dependencies": {
     "@tsuta/core": "workspace:*",
     "@tsuta/types": "workspace:*",
-    "drizzle-orm": "^0.45.4",
-    "hono": "^4.6.0"
+    "hono": "^5.0.4",
+    "void": "1.21.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20240925.0",
-    "@types/better-sqlite3": "^9.6.0",
-    "drizzle-kit": "^0.31.11",
+    "@types/node": "^22.0.0",
     "typescript": "^5.6.0",
-    "wrangler": "^3.80.0"
-  }
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "1.12.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "^24.22.0 || >=26.12.0"
+  },
+  "postinstall": "void prepare"
 }
